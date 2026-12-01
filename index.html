@@ -923,12 +923,13 @@ function openRecipe(id,push){
   if(d.video){body+=`<p>${t('watch_note')}</p><div class="btn-row"><a class="btn btn-main" href="${r.link}" target="_blank" rel="noopener">${t('watch')}</a></div>`;}
   if(d.ing) body+=`<div class="cols"><div><h4>${t('ing')}</h4><ul>${d.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h4>${t('steps')}</h4><ol>${d.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div></div>`;
   if(d.note) body+=`<p class="note">${esc(d.note)}</p>`;
-  if(r.link&&!d.video) body+=`<div class="btn-row"><a class="btn btn-ghost" href="${r.link}" target="_blank" rel="noopener">${t('full')}</a></div>`;
+  if(r.link&&d.videoLabel) body+=`<p>${esc(d.videoNote||'')}</p><div class="btn-row"><a class="btn btn-main" href="${r.link}" target="_blank" rel="noopener">${esc(d.videoLabel)}</a></div>`;
+  else if(r.link&&!d.video) body+=`<div class="btn-row"><a class="btn btn-ghost" href="${r.link}" target="_blank" rel="noopener">${t('full')}</a></div>`;
   if(r.img2) body+=`<img src="${r.img2}" alt="" style="border-radius:18px;width:100%;aspect-ratio:16/10;object-fit:cover" loading="lazy">`;
   if(d.story) body+=`<div class="storybox"><h4>${t('story')}</h4><p>${esc(d.story)}</p></div>`;
   if(r.slug){const u='https://ugabehaftaha.com/'+(lang==='en'?'en/':'')+'recipes/'+r.slug+'/';body+=`<div class="btn-row share-row"><a class="btn btn-ghost" href="https://wa.me/?text=${encodeURIComponent(d.title+' – '+(lang==='he'?'מתכון מספר המתכונים של עוגה בהפתעה':'a recipe from the Surprise Cake recipe book')+'\n'+u)}" target="_blank" rel="noopener">${t('share_wa')}</a><button class="btn btn-ghost" type="button" data-copylink="${u}">${t('copy_link')}</button></div>`;}
   dlg.className=r.group==='memory'?'memory-dlg':'';
-  dlgc.innerHTML=`<button class="dlg-x" type="button" aria-label="${t('close')}">×</button>${r.group==='memory'?'':ph}<div class="dlg-body">${body}</div>`;
+  dlgc.innerHTML=`<button class="dlg-x" type="button" aria-label="${t('close')}">×</button>${r.group==='memory'&&!r.img?'':ph}<div class="dlg-body">${body}</div>`;
   if(!dlg.open) dlg.showModal();
   dlgc.scrollTop=0;
   if(push!==false){try{history.replaceState(null,'','#r-'+id)}catch(e){}}

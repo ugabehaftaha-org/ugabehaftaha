@@ -274,7 +274,7 @@ def page(r, all_r, image, lang='he'):
     {f'<p class="credit">{e(d.get("credit"))}</p>' if d.get('credit') else ''}
   </header>
 """
-    if r.get('img') and not mem:
+    if r.get('img'):
         w, h = SIZES.get(r['img'], (1200, 900))
         out += f'  <figure class="hero"><img src="/{e(r["img"])}" alt="{e(d["title"])}" width="{w}" height="{h}" fetchpriority="high"></figure>\n'
     if mem and d.get('story'):
@@ -289,7 +289,9 @@ def page(r, all_r, image, lang='he'):
                 + '</ol></section>\n  </div>\n')
     if d.get('note'):
         out += f'  <p class="note">{e(d["note"])}</p>\n'
-    if r.get('link') and not d.get('video'):
+    if r.get('link') and d.get('videoLabel'):
+        out += f'  <p>{e(d.get("videoNote"))}</p><p><a class="btn" href="{e(r["link"])}" target="_blank" rel="noopener">{e(d["videoLabel"])}</a></p>\n'
+    elif r.get('link') and not d.get('video'):
         out += f'  <p><a class="btn ghost" href="{e(r["link"])}" target="_blank" rel="noopener">{t["full_b"]}</a></p>\n'
     if r.get('img2'):
         out += f'  <img class="img2" src="/{e(r["img2"])}" alt="" loading="lazy">\n'
